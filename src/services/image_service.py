@@ -1,3 +1,5 @@
+"""Saves and deletes equipment pictures."""
+
 import secrets
 import shutil
 from pathlib import Path
@@ -13,6 +15,9 @@ MAX_SIZE = 2 * 1024 * 1024
 
 
 def save_equipment_image(source_path: str, item_id: str) -> str:
+    """Checks the picture, saves it with a small copy, and returns its filename.
+    Time: O(n), n is the image size.
+    """
     source = Path(source_path)
     extension = source.suffix.lower()
 
@@ -40,12 +45,18 @@ def save_equipment_image(source_path: str, item_id: str) -> str:
 
 
 def delete_equipment_image(filename: Optional[str]) -> None:
+    """Deletes the picture and its small copy.
+    Time: O(1).
+    """
     if filename:
         (IMAGES_DIR / filename).unlink(missing_ok=True)
         (THUMBNAILS_DIR / filename).unlink(missing_ok=True)
 
 
 def get_image_paths(filename: Optional[str]) -> Tuple[Optional[Path], Optional[Path]]:
+    """Returns where the picture and its small copy are saved.
+    Time: O(1).
+    """
     if not filename:
         return None, None
     return IMAGES_DIR / filename, THUMBNAILS_DIR / filename

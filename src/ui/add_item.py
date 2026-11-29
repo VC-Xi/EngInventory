@@ -1,3 +1,5 @@
+"""Screen for adding items, uploading pictures, and exporting reports."""
+
 from typing import Callable, Optional
 
 from PySide6.QtCore import Qt
@@ -20,6 +22,9 @@ class AddItemTab(QWidget):
     def __init__(self, avl_tree: AVLTree, items_list: list,
                  on_item_added: Optional[Callable] = None,
                  loans_list: Optional[list] = None) -> None:
+        """Sets up the Add Item screen.
+        Time: O(n).
+        """
         super().__init__()
         self.avl_tree = avl_tree
         self.items_list = items_list
@@ -30,6 +35,9 @@ class AddItemTab(QWidget):
         self.clear_form()
 
     def setup_ui(self) -> None:
+        """Creates the input boxes and buttons.
+        Time: O(1).
+        """
         self.id_input = QLineEdit()
         self.id_input.setReadOnly(True)
         self.name_input = QLineEdit()
@@ -79,17 +87,26 @@ class AddItemTab(QWidget):
         layout.addLayout(right)
 
     def add_button(self, layout, text: str, action: Callable) -> None:
+        """Creates a button and connects it to its action.
+        Time: O(1).
+        """
         button = QPushButton(text)
         button.clicked.connect(lambda: action())
         layout.addWidget(button)
 
     def generate_id(self) -> str:
+        """Looks for the highest ID and returns the next one.
+        Time: O(n).
+        """
         highest = 0
         for item in self.items_list:
             highest = max(highest, int(item.item_id[3:]))
         return f"EQ-{highest + 1:04d}"
 
     def pick_image(self) -> None:
+        """Lets the user choose a picture and shows a preview.
+        Time: O(n), n is the image size.
+        """
         path, _ = QFileDialog.getOpenFileName(
             self, "Select Image", "", "Images (*.jpg *.jpeg *.png)")
         if path:
@@ -98,6 +115,9 @@ class AddItemTab(QWidget):
                 200, 150, Qt.AspectRatioMode.KeepAspectRatio))
 
     def save_item(self) -> None:
+        """Checks the inputs, then adds the new item.
+        Time: O(n + m), n is the number of items and m is the image size.
+        """
         name = self.name_input.text().strip()
         category = self.category_input.currentText().strip()
         manufacturer = self.manufacturer_input.text().strip()
@@ -140,6 +160,9 @@ class AddItemTab(QWidget):
         self.clear_form()
 
     def clear_form(self) -> None:
+        """Clears the boxes and shows the next ID.
+        Time: O(n).
+        """
         for box in [self.name_input, self.manufacturer_input, self.model_input,
                     self.serial_input, self.location_input]:
             box.clear()
@@ -151,6 +174,9 @@ class AddItemTab(QWidget):
         self.preview_label.setText("No Image Selected")
 
     def export(self, export_function: Callable, records: list, filename: str) -> None:
+        """Asks where to save the report, then exports it.
+        Time: O(n log n).
+        """
         path, _ = QFileDialog.getSaveFileName(self, "Save Report", filename)
         if not path:
             return

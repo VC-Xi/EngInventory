@@ -1,3 +1,5 @@
+"""Makes the CSV and PDF reports."""
+
 import csv
 
 from reportlab.lib.pagesizes import letter
@@ -7,6 +9,9 @@ from src.dsa.sorting import merge_sort
 
 
 def sort_records(records: list, sort_by: str) -> list:
+    """Sorts the records by the chosen field using merge sort.
+    Time: O(n log n).
+    """
     def get_key(record):
         value = getattr(record, sort_by)
         if value is None:
@@ -19,6 +24,9 @@ def sort_records(records: list, sort_by: str) -> list:
 
 
 def write_csv(records: list, headers: list, output_path: str) -> None:
+    """Writes the headers and records into a CSV file.
+    Time: O(n).
+    """
     with open(output_path, "w", newline="", encoding="utf-8-sig") as file:
         writer = csv.writer(file)
         writer.writerow(headers)
@@ -27,6 +35,9 @@ def write_csv(records: list, headers: list, output_path: str) -> None:
 
 
 def export_inventory_csv(items: list, output_path: str, sort_by: str = "name") -> None:
+    """Sorts the items and saves them as a CSV file.
+    Time: O(n log n).
+    """
     headers = [
         "item_id", "name", "category", "manufacturer", "model", "serial_no",
         "quantity_total", "quantity_available", "condition", "location",
@@ -35,6 +46,9 @@ def export_inventory_csv(items: list, output_path: str, sort_by: str = "name") -
 
 
 def export_loans_csv(loans: list, output_path: str, sort_by: str = "borrowed_at") -> None:
+    """Sorts the loans and saves them as a CSV file.
+    Time: O(n log n).
+    """
     headers = [
         "loan_id", "item_id", "borrower_id", "borrower_name", "role",
         "quantity", "reasons_borrowed", "borrowed_at", "due_at",
@@ -44,6 +58,9 @@ def export_loans_csv(loans: list, output_path: str, sort_by: str = "borrowed_at"
 
 
 def export_inventory_pdf(items: list, output_path: str, sort_by: str = "name") -> None:
+    """Sorts the items and saves them as a PDF file.
+    Time: O(n log n).
+    """
     pdf = canvas.Canvas(output_path, pagesize=letter)
     top = letter[1] - 50
 
