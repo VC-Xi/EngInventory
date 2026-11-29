@@ -24,9 +24,9 @@ CREATE TABLE IF NOT EXISTS loans (
     item_id TEXT NOT NULL,
     borrower_id TEXT NOT NULL,
     borrower_name TEXT NOT NULL,
-    borrower_contact TEXT NOT NULL,
     role TEXT NOT NULL DEFAULT 'staff',
-    purpose NOT NULL DEFAULT 'borrow',
+    state TEXT NOT NULL DEFAULT 'borrow',
+    reasons_borrowed TEXT NOT NULL CHECK(length(trim(reasons_borrowed)) > 0 AND length(reasons_borrowed) <= 250),
     quantity INTEGER NOT NULL CHECK (quantity > 0),
     borrowed_at TEXT NOT NULL,
     due_at TEXT NOT NULL,
@@ -40,12 +40,12 @@ CREATE TABLE IF NOT EXISTS waitlist (
     item_id TEXT NOT NULL,
     requester_id TEXT NOT NULL,
     requester_name TEXT NOT NULL,
-    requester_contact TEXT NOT NULL,
     role TEXT NOT NULL DEFAULT 'staff',
-    purpose NOT NULL DEFAULT 'borrow',
+    reasons_borrowed TEXT NOT NULL,
     priority INTEGER NOT NULL DEFAULT 1,
     requested_at TEXT NOT NULL,
     status TEXT NOT NULL DEFAULT 'waiting',
+    quantity INTEGER NOT NULL CHECK (quantity > 0),
     FOREIGN KEY (item_id) REFERENCES items (item_id)
 );
 
