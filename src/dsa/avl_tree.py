@@ -1,3 +1,14 @@
+"""AVL Tree
+Keeps the equipment sorted and balanced.
+
+insert: O(log n)
+delete: O(log n)
+in_order_traversal: O(n)
+range_query: O(log n + k), k is the number of results
+rotations: O(1)
+space: O(n)
+"""
+
 from typing import Any, Callable, List, Optional
 
 
@@ -12,6 +23,9 @@ class AVLNode:
 
 class AVLTree:
     def __init__(self, key_func: Optional[Callable] = None) -> None:
+        """Makes an empty tree.
+        Time: O(1).
+        """
         self.root = None
         self.key_func = key_func or (lambda value: value)
 
@@ -25,6 +39,9 @@ class AVLTree:
         node.height = 1 + max(self._height(node.left), self._height(node.right))
 
     def rotate_right(self, node: AVLNode) -> AVLNode:
+        """Turns the node to the right to balance the tree.
+        Time: O(1).
+        """
         pivot = node.left
         node.left = pivot.right
         pivot.right = node
@@ -33,6 +50,9 @@ class AVLTree:
         return pivot
 
     def rotate_left(self, node: AVLNode) -> AVLNode:
+        """Turns the node to the left to balance the tree.
+        Time: O(1).
+        """
         pivot = node.right
         node.right = pivot.left
         pivot.left = node
@@ -53,6 +73,9 @@ class AVLTree:
         return node
 
     def insert(self, value: Any, key: Any = None) -> None:
+        """Adds a value, then balances the tree.
+        Time: O(log n).
+        """
         if key is None:
             key = self.key_func(value)
         self.root = self._insert(self.root, key, value)
@@ -69,6 +92,9 @@ class AVLTree:
         return self._rebalance(node)
 
     def delete(self, key: Any) -> None:
+        """Removes a key and all the values under it.
+        Time: O(log n).
+        """
         self.root = self._delete(self.root, key)
 
     def _delete(self, node, key):
@@ -93,6 +119,9 @@ class AVLTree:
         return self._rebalance(node)
 
     def in_order_traversal(self) -> List[Any]:
+        """Returns all the values in sorted order.
+        Time: O(n).
+        """
         result = []
         self._traverse(self.root, result)
         return result
@@ -104,6 +133,9 @@ class AVLTree:
             self._traverse(node.right, result)
 
     def range_query(self, min_key: Any, max_key: Any) -> List[Any]:
+        """Returns the values from min_key to max_key.
+        Time: O(log n + k).
+        """
         if min_key > max_key:
             raise ValueError("Minimum key cannot be greater than maximum key.")
         result = []
