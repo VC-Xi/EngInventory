@@ -1,21 +1,10 @@
-"""
-D2: AVL Tree (self-balancing binary search tree).
-Used for sorted listings and range queries.
-
-insert, delete: O(log n)
-in_order_traversal: O(n)
-range_query: O(log n + k), k = number of results
-rotations: O(1)
-space: O(n)
-"""
-
 from typing import Any, Callable, List, Optional
 
 
 class AVLNode:
     def __init__(self, key: Any, value: Any) -> None:
         self.key = key
-        self.values = [value]  # same keys share one node
+        self.values = [value]  
         self.left = None
         self.right = None
         self.height = 1
@@ -99,7 +88,7 @@ class AVLTree:
                 return node.right
             if node.right is None:
                 return node.left
-            # two children: copy the next bigger node, then delete it
+         
             next_node = node.right
             while next_node.left:
                 next_node = next_node.left
