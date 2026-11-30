@@ -67,6 +67,18 @@ CREATE TABLE IF NOT EXISTS audit_log (
     details TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS notifications (
+    notif_id TEXT PRIMARY KEY,
+    recipient_id TEXT NOT NULL,
+    title TEXT NOT NULL,
+    message TEXT NOT NULL,
+    date TEXT NOT NULL,
+    is_read INTEGER NOT NULL DEFAULT 0 CHECK (is_read IN (0, 1)),
+    FOREIGN KEY (recipient_id) REFERENCES users (user_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_notifications_recipient_read
+    ON notifications (recipient_id, is_read);
 CREATE INDEX IF NOT EXISTS idx_items_name ON items (name);
 CREATE INDEX IF NOT EXISTS idx_loans_status_due ON loans (status, due_at);
 CREATE INDEX IF NOT EXISTS idx_waitlist_item_status ON waitlist (item_id, status);
