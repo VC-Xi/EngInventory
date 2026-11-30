@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS users (
     username TEXT NOT NULL UNIQUE,
     password_hash TEXT NOT NULL,
     salt TEXT NOT NULL,
-    role TEXT NOT NULL DEFAULT 'student' CHECK (role IN ('faculty', 'student')),
+    role TEXT NOT NULL DEFAULT 'student' CHECK (role IN ('faculty', 'student', 'admin')),
     is_active INTEGER NOT NULL DEFAULT 1,
     created_at TEXT NOT NULL
 );
