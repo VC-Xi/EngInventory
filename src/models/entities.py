@@ -61,3 +61,12 @@ class UserAccount:
     role: str = "staff"
     is_active: bool = True
     created_at: str = field(default_factory=lambda: datetime.now().isoformat())
+
+@dataclass
+class Notification:
+    notif_id: str
+    recipient_id: str
+    title: str
+    message: str
+    date: str = field(default_factory=lambda: datetime.now().isoformat())
+    is_read: bool = False
