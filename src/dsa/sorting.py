@@ -1,7 +1,19 @@
+"""Merge Sort
+Used to sort the reports.
+
+best case: O(n log n)
+average case: O(n log n)
+worst case: O(n log n)
+space: O(n)
+"""
+
 from typing import Any, Callable, List, Optional
 
 
 def merge_sort(items: List[Any], key_func: Optional[Callable] = None) -> List[Any]:
+    """Splits the list in half, sorts each half, then joins them.
+    Time: O(n log n).
+    """
     if len(items) <= 1:
         return list(items)
     if key_func is None:
