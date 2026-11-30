@@ -33,7 +33,7 @@ class Loan:
     borrowed_at: str
     due_at: str
     reasons_borrowed: str
-    role: str = "staff"
+    role: str = "student"
     state: str = "borrow"
     returned_at: Optional[str] = None
     status: str = "active"
@@ -47,7 +47,7 @@ class WaitlistEntry:
     reasons_borrowed: str
     quantity: int
     priority: int = 1
-    role: str = "staff"
+    role: str = "student"
     requested_at: str = field(default_factory=lambda: datetime.now().isoformat())
     status: str = "waiting"
 
@@ -58,7 +58,7 @@ class UserAccount:
     username: str
     password_hash: str
     salt: str
-    role: str = "staff"
+    role: str = "student"
     is_active: bool = True
     created_at: str = field(default_factory=lambda: datetime.now().isoformat())
 
