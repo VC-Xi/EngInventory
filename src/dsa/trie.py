@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any, List, Optional, Tuple
 
-#trie
+# trie
 class TrieNode:
     def __init__(self) -> None:
         self.children: List[List[Any]] = []  # sorted [char, TrieNode] pairs

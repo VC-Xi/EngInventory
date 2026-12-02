@@ -3,7 +3,7 @@ import unittest
 
 from src.dsa.trie import Trie
 
-#test
+#test trie
 class TestTrie(unittest.TestCase):
     def test_insert_and_search_prefix(self) -> None:
         trie = Trie()
