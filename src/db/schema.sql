@@ -22,8 +22,11 @@ CREATE TABLE IF NOT EXISTS items (
 CREATE TABLE IF NOT EXISTS loans (
     loan_id TEXT PRIMARY KEY,
     item_id TEXT NOT NULL,
+    borrower_id TEXT NOT NULL,
     borrower_name TEXT NOT NULL,
-    borrower_contact TEXT NOT NULL,
+    role TEXT NOT NULL DEFAULT 'student' CHECK (role IN ('faculty', 'student')),
+    state TEXT NOT NULL DEFAULT 'borrow' CHECK (state IN ('borrow', 'return')),
+    reasons_borrowed TEXT NOT NULL CHECK(length(trim(reasons_borrowed)) > 0 AND length(reasons_borrowed) <= 250),
     quantity INTEGER NOT NULL CHECK (quantity > 0),
     borrowed_at TEXT NOT NULL,
     due_at TEXT NOT NULL,
@@ -35,11 +38,14 @@ CREATE TABLE IF NOT EXISTS loans (
 CREATE TABLE IF NOT EXISTS waitlist (
     entry_id TEXT PRIMARY KEY,
     item_id TEXT NOT NULL,
+    requester_id TEXT NOT NULL,
     requester_name TEXT NOT NULL,
-    requester_contact TEXT NOT NULL,
+    role TEXT NOT NULL DEFAULT 'student' CHECK (role IN ('faculty', 'student')),
+    reasons_borrowed TEXT NOT NULL,
     priority INTEGER NOT NULL DEFAULT 1,
     requested_at TEXT NOT NULL,
     status TEXT NOT NULL DEFAULT 'waiting',
+    quantity INTEGER NOT NULL CHECK (quantity > 0),
     FOREIGN KEY (item_id) REFERENCES items (item_id)
 );
 
@@ -48,7 +54,7 @@ CREATE TABLE IF NOT EXISTS users (
     username TEXT NOT NULL UNIQUE,
     password_hash TEXT NOT NULL,
     salt TEXT NOT NULL,
-    role TEXT NOT NULL DEFAULT 'staff',
+    role TEXT NOT NULL DEFAULT 'student' CHECK (role IN ('faculty', 'student', 'admin')),
     is_active INTEGER NOT NULL DEFAULT 1,
     created_at TEXT NOT NULL
 );
@@ -61,9 +67,20 @@ CREATE TABLE IF NOT EXISTS audit_log (
     details TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS notifications (
+    notif_id TEXT PRIMARY KEY,
+    recipient_id TEXT NOT NULL,
+    title TEXT NOT NULL,
+    message TEXT NOT NULL,
+    date TEXT NOT NULL,
+    is_read INTEGER NOT NULL DEFAULT 0 CHECK (is_read IN (0, 1)),
+    FOREIGN KEY (recipient_id) REFERENCES users (user_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_notifications_recipient_read
+    ON notifications (recipient_id, is_read);
 CREATE INDEX IF NOT EXISTS idx_items_name ON items (name);
 CREATE INDEX IF NOT EXISTS idx_loans_status_due ON loans (status, due_at);
 CREATE INDEX IF NOT EXISTS idx_waitlist_item_status ON waitlist (item_id, status);
 CREATE INDEX IF NOT EXISTS idx_items_category ON items (category);
 
-PRAGMA table_info(items);
