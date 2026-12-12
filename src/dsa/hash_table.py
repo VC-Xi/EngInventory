@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from typing import Any, List, Optional
-
 #hash table
 class HashTable:
     def __init__(self, capacity: int = 16) -> None:

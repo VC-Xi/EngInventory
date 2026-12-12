@@ -12,7 +12,6 @@ logger = logging.getLogger(__name__)
 SORT_BY_NAME = "name"
 SORT_BY_CATEGORY = "category"
 
-
 def _category_key(item: Item) -> str:
     return item.category.lower()
 

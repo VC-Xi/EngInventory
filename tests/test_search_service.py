@@ -7,7 +7,6 @@ from src.services.search_service import (
     InventorySearch, SORT_BY_CATEGORY, SORT_BY_NAME,
 )
 
-
 def make_item(item_id: str, name: str, category: str = "Multimeter") -> Item:
     return Item(item_id=item_id, name=name, category=category,
                 quantity_total=3, quantity_available=3)

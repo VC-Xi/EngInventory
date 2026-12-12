@@ -8,7 +8,6 @@ from PySide6.QtWidgets import (
     QAbstractItemView, QApplication, QComboBox, QFormLayout, QHBoxLayout,
     QHeaderView, QLabel, QLineEdit, QTableView, QVBoxLayout, QWidget,
 )
-
 from src.dsa.avl_tree import AVLTree
 from src.dsa.hash_table import HashTable
 from src.models.entities import Item

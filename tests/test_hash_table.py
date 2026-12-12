@@ -2,7 +2,6 @@ import time
 import unittest
 
 from src.dsa.hash_table import HashTable
-
 #test hash table
 class TestHashTable(unittest.TestCase):
     def test_insert_get_and_update(self) -> None:
