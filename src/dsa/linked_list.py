@@ -1,3 +1,9 @@
+def _get_loan_id(loan):
+    if isinstance(loan, dict):
+        return loan.get("loan_id")
+    return getattr(loan, "loan_id", None)
+
+
 class _Node:
     def __init__(self, loan):
         self.loan = loan
@@ -22,7 +28,7 @@ class ActiveLoansLinkedList:
     def remove(self, loan_id):
         cur = self.head
         while cur:
-            if cur.loan["loan_id"] == loan_id:
+            if _get_loan_id(cur.loan) == loan_id:
                 if cur.prev:
                     cur.prev.next = cur.next
                 else:
