@@ -1,5 +1,11 @@
+def _default_due_key(item):
+    if hasattr(item, "due_at"):
+        return item.due_at
+    return item["due_at"]
+
+
 class OverdueMinHeap:
-    def __init__(self, items=None, key=lambda x: x["due_at"]):
+    def __init__(self, items=None, key=_default_due_key):
         self.key = key
         self.heap = []
         if items is not None:
