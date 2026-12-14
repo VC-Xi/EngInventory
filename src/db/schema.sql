@@ -84,3 +84,27 @@ CREATE INDEX IF NOT EXISTS idx_loans_status_due ON loans (status, due_at);
 CREATE INDEX IF NOT EXISTS idx_waitlist_item_status ON waitlist (item_id, status);
 CREATE INDEX IF NOT EXISTS idx_items_category ON items (category);
 
+-- One row per admin-verified return (what was really handed back).
+-- Rows are never deleted: an undone return is flagged undone = 1.
+CREATE TABLE IF NOT EXISTS returns (
+    return_id TEXT PRIMARY KEY,
+    loan_id TEXT NOT NULL,
+    item_id TEXT NOT NULL,
+    borrower_id TEXT NOT NULL,
+    borrower_name TEXT NOT NULL,
+    quantity_borrowed INTEGER NOT NULL CHECK (quantity_borrowed > 0),
+    quantity_received INTEGER NOT NULL CHECK (quantity_received >= 0),
+    quantity_missing INTEGER NOT NULL CHECK (quantity_missing >= 0),
+    condition TEXT NOT NULL CHECK (condition IN ('Good', 'Damaged', 'Lost')),
+    notes TEXT NOT NULL DEFAULT '',
+    received_by TEXT NOT NULL,
+    returned_at TEXT NOT NULL,
+    days_late INTEGER NOT NULL DEFAULT 0,
+    promoted_entries TEXT NOT NULL DEFAULT '',
+    undone INTEGER NOT NULL DEFAULT 0 CHECK (undone IN (0, 1)),
+    FOREIGN KEY (loan_id) REFERENCES loans (loan_id),
+    FOREIGN KEY (item_id) REFERENCES items (item_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_returns_loan ON returns (loan_id);
+CREATE INDEX IF NOT EXISTS idx_returns_time ON returns (returned_at);
