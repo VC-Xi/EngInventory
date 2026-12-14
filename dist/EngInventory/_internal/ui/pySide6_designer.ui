@@ -1,0 +1,875 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1058</width>
+    <height>646</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMenuBar {
+    background-color: #363f52;
+    color: #ffffff;
+}
+
+QMenuBar::item:selected {
+    background-color: #3d7ab0;
+}
+
+QMenu {
+    background-color: #202736;
+    color: #ffffff;
+    border: 1px solid #252b38;
+}
+
+QMenu::item:selected {
+    background-color: #49546b;
+}
+
+QStatusBar {
+    background-color: #363f52;
+    color: #ffffff;
+    border-top: 1px solid #252b38;
+}
+
+</string>
+  </property>
+  <widget class="QWidget" name="mainWidget">
+   <property name="layoutDirection">
+    <enum>Qt::LayoutDirection::LeftToRight</enum>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QMainWindow, QWidget#mainWidget {
+    background-color: #49546b;
+    background: qlineargradient(
+        x1: 0, y1: 0,
+        x2: 0, y2: 1,
+        stop: 0 #6b7a99,
+        stop: 1 #242e42
+    );
+}</string>
+   </property>
+   <layout class="QVBoxLayout" name="verticalLayout_3">
+    <item>
+     <layout class="QVBoxLayout" name="verticalLayout">
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout">
+        <item>
+         <widget class="QPushButton" name="pushButton_2">
+          <property name="statusTip">
+           <string>Overdue items</string>
+          </property>
+          <property name="text">
+           <string>Overdue</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="pushButton_3">
+          <property name="statusTip">
+           <string>Undo last return</string>
+          </property>
+          <property name="text">
+           <string>Undo</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="horizontalSpacer">
+          <property name="orientation">
+           <enum>Qt::Orientation::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QTabWidget" name="overdue_tab">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>16777215</width>
+          <height>16777215</height>
+         </size>
+        </property>
+        <property name="currentIndex">
+         <number>0</number>
+        </property>
+        <widget class="QWidget" name="browse_tab">
+         <attribute name="title">
+          <string>Browse &amp;&amp; Search</string>
+         </attribute>
+         <layout class="QVBoxLayout" name="verticalLayout_2">
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="0,0,0">
+            <property name="spacing">
+             <number>2</number>
+            </property>
+            <item>
+             <widget class="QLineEdit" name="search_bar">
+              <property name="text">
+               <string/>
+              </property>
+              <property name="placeholderText">
+               <string>Search by name or exact Item ID...</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QComboBox" name="comboBox">
+              <item>
+               <property name="text">
+                <string>All Categories</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>ESD Protection</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>Hand Tools</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>Diagnostic &amp; Testing Tools</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>Maintenance &amp; Consumables</string>
+               </property>
+              </item>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_2">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_4" stretch="2,1">
+            <item>
+             <widget class="QTableWidget" name="tableWidget">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+                <horstretch>1</horstretch>
+                <verstretch>1</verstretch>
+               </sizepolicy>
+              </property>
+              <property name="editTriggers">
+               <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+              </property>
+              <property name="selectionBehavior">
+               <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+              </property>
+              <column>
+               <property name="text">
+                <string>Item ID</string>
+               </property>
+               <property name="font">
+                <font>
+                 <family>Sitka Heading</family>
+                 <pointsize>12</pointsize>
+                </font>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Item Name</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Category</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Qty Avail</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Condition</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Location</string>
+               </property>
+              </column>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="item_detail_panel">
+              <property name="minimumSize">
+               <size>
+                <width>240</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="title">
+               <string>Item Details</string>
+              </property>
+              <widget class="QWidget" name="verticalLayoutWidget_2">
+               <property name="geometry">
+                <rect>
+                 <x>30</x>
+                 <y>20</y>
+                 <width>271</width>
+                 <height>401</height>
+                </rect>
+               </property>
+               <layout class="QVBoxLayout" name="verticalLayout_4">
+                <item alignment="Qt::AlignmentFlag::AlignHCenter">
+                 <widget class="QLabel" name="detail_image_label">
+                  <property name="minimumSize">
+                   <size>
+                    <width>180</width>
+                    <height>140</height>
+                   </size>
+                  </property>
+                  <property name="text">
+                   <string>image</string>
+                  </property>
+                  <property name="scaledContents">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignmentFlag::AlignCenter</set>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="detail_name_label">
+                  <property name="font">
+                   <font>
+                    <family>Modern No. 20</family>
+                    <pointsize>12</pointsize>
+                   </font>
+                  </property>
+                  <property name="text">
+                   <string>Item Name</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="detail_specs_label">
+                  <property name="text">
+                   <string>Item Specs</string>
+                  </property>
+                  <property name="wordWrap">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="detail_status_label">
+                  <property name="font">
+                   <font>
+                    <pointsize>8</pointsize>
+                    <bold>true</bold>
+                   </font>
+                  </property>
+                  <property name="text">
+                   <string>Select Item to view availability</string>
+                  </property>
+                  <property name="wordWrap">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <spacer name="verticalSpacer">
+                  <property name="orientation">
+                   <enum>Qt::Orientation::Vertical</enum>
+                  </property>
+                  <property name="sizeType">
+                   <enum>QSizePolicy::Policy::Fixed</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>20</width>
+                    <height>10</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="borrow_btn">
+                  <property name="minimumSize">
+                   <size>
+                    <width>70</width>
+                    <height>20</height>
+                   </size>
+                  </property>
+                  <property name="text">
+                   <string>Borrow</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="loan_tab">
+         <attribute name="title">
+          <string>Loans &amp;&amp; Returns</string>
+         </attribute>
+         <layout class="QVBoxLayout" name="verticalLayout_11">
+          <item>
+           <layout class="QVBoxLayout" name="verticalLayout_7">
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_11" stretch="2,1">
+              <item>
+               <widget class="QTableWidget" name="active_loans_table_2">
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                  <horstretch>2</horstretch>
+                  <verstretch>2</verstretch>
+                 </sizepolicy>
+                </property>
+                <property name="editTriggers">
+                 <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+                </property>
+                <property name="selectionBehavior">
+                 <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+                </property>
+                <attribute name="verticalHeaderStretchLastSection">
+                 <bool>false</bool>
+                </attribute>
+                <column>
+                 <property name="text">
+                  <string>Loan ID</string>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>Sitka Heading</family>
+                   <pointsize>12</pointsize>
+                  </font>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Item ID</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Borrower</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Role</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Borrowed At</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Due Date</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Qty Borrowed</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Reason Borrowed</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>State</string>
+                 </property>
+                </column>
+               </widget>
+              </item>
+              <item>
+               <widget class="QGroupBox" name="view_item__loan">
+                <property name="minimumSize">
+                 <size>
+                  <width>240</width>
+                  <height>0</height>
+                 </size>
+                </property>
+                <property name="title">
+                 <string>Item Details</string>
+                </property>
+                <widget class="QWidget" name="verticalLayoutWidget_7">
+                 <property name="geometry">
+                  <rect>
+                   <x>11</x>
+                   <y>10</y>
+                   <width>221</width>
+                   <height>351</height>
+                  </rect>
+                 </property>
+                 <layout class="QVBoxLayout" name="verticalLayout_10">
+                  <item alignment="Qt::AlignmentFlag::AlignHCenter">
+                   <widget class="QLabel" name="detail_image_label_4">
+                    <property name="minimumSize">
+                     <size>
+                      <width>180</width>
+                      <height>140</height>
+                     </size>
+                    </property>
+                    <property name="text">
+                     <string>image</string>
+                    </property>
+                    <property name="scaledContents">
+                     <bool>true</bool>
+                    </property>
+                    <property name="alignment">
+                     <set>Qt::AlignmentFlag::AlignCenter</set>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="detail_name_label_4">
+                    <property name="font">
+                     <font>
+                      <family>Modern No. 20</family>
+                      <pointsize>12</pointsize>
+                     </font>
+                    </property>
+                    <property name="text">
+                     <string>Item Name</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="detail_specs_label_4">
+                    <property name="text">
+                     <string>Item Specs</string>
+                    </property>
+                    <property name="wordWrap">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="detail_status_label_4">
+                    <property name="font">
+                     <font>
+                      <pointsize>8</pointsize>
+                      <bold>true</bold>
+                     </font>
+                    </property>
+                    <property name="text">
+                     <string>Select Item to view availability</string>
+                    </property>
+                    <property name="wordWrap">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_9">
+              <item>
+               <widget class="QLabel" name="return_label">
+                <property name="text">
+                 <string>Return Date:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QDateEdit" name="return_date_edit"/>
+              </item>
+              <item>
+               <widget class="QLabel" name="condition_label">
+                <property name="text">
+                 <string>Condition:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QComboBox" name="return_condition_combo">
+                <item>
+                 <property name="text">
+                  <string>Good</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>Damaged</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>Lost</string>
+                 </property>
+                </item>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="pushButton_5">
+                <property name="text">
+                 <string>Return Loan</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="horizontalSpacer_4">
+                <property name="orientation">
+                 <enum>Qt::Orientation::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>40</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="admin_tab">
+         <attribute name="title">
+          <string>Admin's Panel</string>
+         </attribute>
+         <layout class="QVBoxLayout" name="verticalLayout_12">
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_12">
+            <item>
+             <widget class="QGroupBox" name="add_item_group">
+              <property name="title">
+               <string>Add Equipment Item &amp; Image</string>
+              </property>
+              <layout class="QVBoxLayout" name="verticalLayout_13">
+               <item>
+                <layout class="QFormLayout" name="formLayout">
+                 <item row="0" column="0">
+                  <widget class="QLabel" name="item_label">
+                   <property name="text">
+                    <string>Item Name:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="1">
+                  <widget class="QLineEdit" name="admin_name_input"/>
+                 </item>
+                 <item row="1" column="1">
+                  <widget class="QComboBox" name="admin_category_input">
+                   <property name="placeholderText">
+                    <string>Category</string>
+                   </property>
+                   <item>
+                    <property name="text">
+                     <string>ESD Protection</string>
+                    </property>
+                   </item>
+                   <item>
+                    <property name="text">
+                     <string>Hand Tools</string>
+                    </property>
+                   </item>
+                   <item>
+                    <property name="text">
+                     <string>Diagnostic &amp; Testing Tools</string>
+                    </property>
+                   </item>
+                   <item>
+                    <property name="text">
+                     <string>Maintenance &amp; Consumables</string>
+                    </property>
+                   </item>
+                  </widget>
+                 </item>
+                 <item row="2" column="1">
+                  <widget class="QLineEdit" name="admin_manufacturer_input"/>
+                 </item>
+                 <item row="3" column="1">
+                  <widget class="QLineEdit" name="admin_model_input"/>
+                 </item>
+                 <item row="4" column="1">
+                  <widget class="QLineEdit" name="admin_serial_input"/>
+                 </item>
+                 <item row="5" column="1">
+                  <widget class="QSpinBox" name="admin_quantity_spin">
+                   <property name="minimum">
+                    <number>1</number>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="6" column="1">
+                  <widget class="QComboBox" name="admin_condition_combo">
+                   <item>
+                    <property name="text">
+                     <string>Good</string>
+                    </property>
+                   </item>
+                   <item>
+                    <property name="text">
+                     <string>Damaged</string>
+                    </property>
+                   </item>
+                  </widget>
+                 </item>
+                 <item row="7" column="1">
+                  <widget class="QLineEdit" name="admin_location_input"/>
+                 </item>
+                 <item row="8" column="1">
+                  <widget class="QDateEdit" name="admin_date_acquired_edit"/>
+                 </item>
+                 <item row="1" column="0">
+                  <widget class="QLabel" name="cat_label">
+                   <property name="text">
+                    <string>Category:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="0">
+                  <widget class="QLabel" name="manufacturer_label">
+                   <property name="text">
+                    <string>Manufacturer:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="3" column="0">
+                  <widget class="QLabel" name="model_label">
+                   <property name="text">
+                    <string>Model: </string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="4" column="0">
+                  <widget class="QLabel" name="serial_label">
+                   <property name="text">
+                    <string>Serial No.:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="5" column="0">
+                  <widget class="QLabel" name="qty_label">
+                   <property name="text">
+                    <string>Quantity: </string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="6" column="0">
+                  <widget class="QLabel" name="condition_label_2">
+                   <property name="text">
+                    <string>Condition: </string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="7" column="0">
+                  <widget class="QLabel" name="location_label">
+                   <property name="text">
+                    <string>Location: </string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="8" column="0">
+                  <widget class="QLabel" name="date_aquired_label">
+                   <property name="text">
+                    <string>Date Aquired: </string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="horizontalLayout_14">
+                 <item>
+                  <widget class="QPushButton" name="choose_image_btn">
+                   <property name="text">
+                    <string>Choose Image (JPG/PNG)</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="selected_image_label">
+                   <property name="text">
+                    <string>No image selected</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <widget class="QPushButton" name="add_item_btn">
+                 <property name="text">
+                  <string>Add Item to Inventory</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="admin_tools_group">
+            <property name="title">
+             <string>Reports &amp; Backup / Restore</string>
+            </property>
+            <layout class="QVBoxLayout" name="verticalLayout_5">
+             <item>
+              <layout class="QHBoxLayout" name="horizontalLayout_15">
+               <item>
+                <widget class="QPushButton" name="export_csv_btn">
+                 <property name="text">
+                  <string>Export CVS</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="export_pdf_btn">
+                 <property name="text">
+                  <string>Export PDF</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="backup_btn">
+                 <property name="text">
+                  <string>Backup Data</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="restore_btn">
+                 <property name="text">
+                  <string>Restore Backup Data</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="horizontalSpacer_3">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>40</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1058</width>
+     <height>30</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">padding: 4px 8px; font-size: 9pt;</string>
+   </property>
+   <widget class="QMenu" name="menuFile">
+    <property name="title">
+     <string>File</string>
+    </property>
+    <addaction name="actionOpen"/>
+    <addaction name="actionSave"/>
+   </widget>
+   <widget class="QMenu" name="menuHelp">
+    <property name="title">
+     <string>Help</string>
+    </property>
+    <addaction name="actionAbout"/>
+   </widget>
+   <addaction name="menuFile"/>
+   <addaction name="menuHelp"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <action name="actionOpen">
+   <property name="text">
+    <string>Open</string>
+   </property>
+   <property name="statusTip">
+    <string>Open a file</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+O</string>
+   </property>
+  </action>
+  <action name="actionSave">
+   <property name="text">
+    <string>Save</string>
+   </property>
+   <property name="statusTip">
+    <string>Save this file</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+S</string>
+   </property>
+  </action>
+  <action name="actionAbout">
+   <property name="text">
+    <string>About</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
