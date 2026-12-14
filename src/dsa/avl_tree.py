@@ -1,10 +1,10 @@
-"""
-D2: AVL Tree (self-balancing binary search tree).
-Used for sorted listings and range queries.
+"""AVL Tree
+Keeps the equipment sorted and balanced.
 
-insert, delete: O(log n)
+insert: O(log n)
+delete: O(log n)
 in_order_traversal: O(n)
-range_query: O(log n + k), k = number of results
+range_query: O(log n + k), k is the number of results
 rotations: O(1)
 space: O(n)
 """
@@ -15,7 +15,7 @@ from typing import Any, Callable, List, Optional
 class AVLNode:
     def __init__(self, key: Any, value: Any) -> None:
         self.key = key
-        self.values = [value]  # same keys share one node
+        self.values = [value]  
         self.left = None
         self.right = None
         self.height = 1
@@ -23,7 +23,9 @@ class AVLNode:
 
 class AVLTree:
     def __init__(self, key_func: Optional[Callable] = None) -> None:
-        """Create an empty tree. O(1)."""
+        """Makes an empty tree.
+        Time: O(1).
+        """
         self.root = None
         self.key_func = key_func or (lambda value: value)
 
@@ -37,7 +39,9 @@ class AVLTree:
         node.height = 1 + max(self._height(node.left), self._height(node.right))
 
     def rotate_right(self, node: AVLNode) -> AVLNode:
-        """Rotate right and return the new top node. O(1)."""
+        """Turns the node to the right to balance the tree.
+        Time: O(1).
+        """
         pivot = node.left
         node.left = pivot.right
         pivot.right = node
@@ -46,7 +50,9 @@ class AVLTree:
         return pivot
 
     def rotate_left(self, node: AVLNode) -> AVLNode:
-        """Rotate left and return the new top node. O(1)."""
+        """Turns the node to the left to balance the tree.
+        Time: O(1).
+        """
         pivot = node.right
         node.right = pivot.left
         pivot.left = node
@@ -56,18 +62,20 @@ class AVLTree:
 
     def _rebalance(self, node):
         self._update_height(node)
-        if self._balance(node) > 1:  # left heavy
+        if self._balance(node) > 1: 
             if self._balance(node.left) < 0:
                 node.left = self.rotate_left(node.left)
             return self.rotate_right(node)
-        if self._balance(node) < -1:  # right heavy
+        if self._balance(node) < -1:
             if self._balance(node.right) > 0:
                 node.right = self.rotate_right(node.right)
             return self.rotate_left(node)
         return node
 
     def insert(self, value: Any, key: Any = None) -> None:
-        """Add a value to the tree. O(log n)."""
+        """Adds a value, then balances the tree.
+        Time: O(log n).
+        """
         if key is None:
             key = self.key_func(value)
         self.root = self._insert(self.root, key, value)
@@ -84,7 +92,9 @@ class AVLTree:
         return self._rebalance(node)
 
     def delete(self, key: Any) -> None:
-        """Remove a key and all its values. O(log n)."""
+        """Removes a key and all the values under it.
+        Time: O(log n).
+        """
         self.root = self._delete(self.root, key)
 
     def _delete(self, node, key):
@@ -99,7 +109,7 @@ class AVLTree:
                 return node.right
             if node.right is None:
                 return node.left
-            # two children: copy the next bigger node, then delete it
+         
             next_node = node.right
             while next_node.left:
                 next_node = next_node.left
@@ -109,7 +119,9 @@ class AVLTree:
         return self._rebalance(node)
 
     def in_order_traversal(self) -> List[Any]:
-        """Return all values in key order. O(n)."""
+        """Returns all the values in sorted order.
+        Time: O(n).
+        """
         result = []
         self._traverse(self.root, result)
         return result
@@ -121,7 +133,9 @@ class AVLTree:
             self._traverse(node.right, result)
 
     def range_query(self, min_key: Any, max_key: Any) -> List[Any]:
-        """Return values from min_key to max_key. O(log n + k)."""
+        """Returns the values from min_key to max_key.
+        Time: O(log n + k).
+        """
         if min_key > max_key:
             raise ValueError("Minimum key cannot be greater than maximum key.")
         result = []

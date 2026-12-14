@@ -1,7 +1,6 @@
 """Makes the CSV and PDF reports."""
 
 import csv
-from types import SimpleNamespace
 
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
@@ -56,21 +55,6 @@ def export_loans_csv(loans: list, output_path: str, sort_by: str = "borrowed_at"
         "returned_at", "state", "status",
     ]
     write_csv(sort_records(loans, sort_by), headers, output_path)
-
-
-def export_returns_csv(returns: list, output_path: str, sort_by: str = "returned_at") -> None:
-    """Saves the verified returns (what was really received) as a CSV file.
-    `returns` are dicts from return_verification.get_returns().
-    Time: O(n log n).
-    """
-    headers = [
-        "return_id", "loan_id", "item_id", "item_name", "borrower_id",
-        "borrower_name", "quantity_borrowed", "quantity_received",
-        "quantity_missing", "condition", "days_late", "notes",
-        "received_by", "returned_at",
-    ]
-    records = [SimpleNamespace(**row) for row in returns]
-    write_csv(sort_records(records, sort_by), headers, output_path)
 
 
 def export_inventory_pdf(items: list, output_path: str, sort_by: str = "name") -> None:
