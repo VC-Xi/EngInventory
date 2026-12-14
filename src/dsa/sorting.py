@@ -1,7 +1,9 @@
-"""
-D8: Mergesort (stable). Used for report exports.
+"""Merge Sort
+Used to sort the reports.
 
-best, average, worst time: O(n log n)
+best case: O(n log n)
+average case: O(n log n)
+worst case: O(n log n)
 space: O(n)
 """
 
@@ -9,7 +11,9 @@ from typing import Any, Callable, List, Optional
 
 
 def merge_sort(items: List[Any], key_func: Optional[Callable] = None) -> List[Any]:
-    """Return a new sorted list. O(n log n)."""
+    """Splits the list in half, sorts each half, then joins them.
+    Time: O(n log n).
+    """
     if len(items) <= 1:
         return list(items)
     if key_func is None:
@@ -22,7 +26,7 @@ def merge_sort(items: List[Any], key_func: Optional[Callable] = None) -> List[An
     result = []
     i = j = 0
     while i < len(left) and j < len(right):
-        if key_func(left[i]) <= key_func(right[j]):  # <= keeps it stable
+        if key_func(left[i]) <= key_func(right[j]):  
             result.append(left[i])
             i += 1
         else:

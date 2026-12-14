@@ -6,22 +6,6 @@ from src.dsa.hash_table import HashTable
 from src.dsa.sorting import merge_sort
 from src.dsa.trie import Trie
 from src.models.entities import Item
-from typing import Any
-
-
-def _clean_text(value: Any) -> str:
-    if value is None:
-        return ""
-    return " ".join(str(value).strip().split())
-
-
-def _matches_category(item: Any, selected_category: Optional[str]) -> bool:
-    if not selected_category:
-        return True
-    item_cat = _clean_text(
-        item.get("category") if isinstance(item, dict) else getattr(item, "category", "")
-    ).lower()
-    return item_cat == selected_category.strip().lower()
 
 logger = logging.getLogger(__name__)
 

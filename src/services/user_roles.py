@@ -1,7 +1,6 @@
 
 import hashlib
 import hmac
-import re
 import secrets
 from pathlib import Path
 from datetime import datetime, timezone
@@ -9,7 +8,6 @@ from uuid import uuid4
 
 from ..db.db_manager import DB_PATH, get_connection, record_audit
 
-STUDENT_ID_PATTERN = re.compile(r"^\d{2}-[1-4]-\d{5}$")
 
 # Password security settings
 HASH_ALGORITHM = "sha256"
@@ -76,11 +74,6 @@ def _insert_user(
     """Insert a user account using an existing database connection."""
     username = _validate_username(username)
     _validate_password(password)
-
-    if role == "student" and not STUDENT_ID_PATTERN.fullmatch(username):
-        raise ValueError(
-            "Student username/ID must follow YY-Y-NNNNN (e.g., 25-1-00091)."
-        )
 
     if role not in ALL_ROLES:
         raise ValueError("Invalid user role.")
@@ -237,83 +230,6 @@ def create_user_by_admin(
 
         raise
 
-    finally:
-        conn.close()
-
-
-def has_admin(db_path: str | Path = DB_PATH) -> bool:
-    """True when at least one active administrator account exists."""
-    conn = get_connection(db_path)
-    try:
-        row = conn.execute(
-            "SELECT 1 FROM users WHERE role = 'admin' AND is_active = 1 LIMIT 1"
-        ).fetchone()
-        return row is not None
-    finally:
-        conn.close()
-
-
-def create_first_admin(
-    username: str,
-    password: str,
-    db_path: str | Path = DB_PATH,
-) -> dict:
-    """
-    First-run setup: create the very first administrator.
-
-    Only works while NO active administrator exists, so it cannot be used
-    later to grant admin rights. No default password is shipped with the app.
-    """
-    conn = get_connection(db_path)
-
-    try:
-        conn.execute("BEGIN IMMEDIATE")
-
-        existing = conn.execute(
-            "SELECT 1 FROM users WHERE role = 'admin' AND is_active = 1 LIMIT 1"
-        ).fetchone()
-        if existing is not None:
-            raise PermissionError("An administrator already exists.")
-
-        account = _insert_user(
-            conn=conn,
-            username=username,
-            password=password,
-            role="admin",
-            db_path=db_path,
-            actor="system",
-            action="create_first_admin",
-        )
-
-        conn.commit()
-        return account
-
-    except Exception as error:
-        conn.rollback()
-
-        if "UNIQUE constraint failed" in str(error):
-            raise ValueError("That username is already taken.") from error
-
-        raise
-
-    finally:
-        conn.close()
-
-
-def list_users(admin_id: str, db_path: str | Path = DB_PATH) -> list[dict]:
-    """All accounts (no password data). Administrators only."""
-    conn = get_connection(db_path)
-
-    try:
-        _require_admin(conn, admin_id)
-        rows = conn.execute(
-            """
-            SELECT user_id, username, role, is_active, created_at
-            FROM users
-            ORDER BY username COLLATE NOCASE
-            """
-        ).fetchall()
-        return [dict(row) for row in rows]
     finally:
         conn.close()
 

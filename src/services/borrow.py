@@ -347,3 +347,134 @@ def request_return(
 
     finally:
         conn.close()
+
+
+def confirm_return(
+    loan_id: str,
+    admin_id: str,
+    db_path: str | Path = DB_PATH,
+) -> dict:
+    """
+    Confirm that an administrator has physically received
+    the returned equipment.
+
+    This restores the item's available quantity and then
+    attempts to promote waitlist requests in FIFO order.
+    """
+    if not loan_id or not admin_id:
+        raise ValueError("Loan ID and administrator ID are required.")
+
+    conn = get_connection(db_path)
+
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+
+        # Verify that the person confirming the return is
+        # an active administrator.
+        admin = conn.execute(
+            """
+            SELECT user_id
+            FROM users
+            WHERE user_id = ?
+              AND role = 'admin'
+              AND is_active = 1
+            """,
+            (admin_id,),
+        ).fetchone()
+
+        if admin is None:
+            raise PermissionError("Only an active administrator can confirm returns.")
+
+        loan = conn.execute(
+            """
+            SELECT loan_id, item_id, borrower_id, quantity, state, status
+            FROM loans
+            WHERE loan_id = ?
+            """,
+            (loan_id,),
+        ).fetchone()
+
+        if loan is None:
+            raise ValueError("Loan was not found.")
+
+        if loan["status"] != "active":
+            raise ValueError("This loan has already been returned.")
+
+        if loan["state"] != "return":
+            raise ValueError("The borrower has not submitted a return request.")
+
+        item = conn.execute(
+            """
+            SELECT name, quantity_total, quantity_available
+            FROM items
+            WHERE item_id = ?
+            """,
+            (loan["item_id"],),
+        ).fetchone()
+
+        if item is None:
+            raise ValueError("The associated item was not found.")
+
+        returned_at = datetime.now(timezone.utc).isoformat()
+
+        conn.execute(
+            """
+            UPDATE loans
+            SET status = 'returned',
+                returned_at = ?
+            WHERE loan_id = ?
+            """,
+            (returned_at, loan_id),
+        )
+
+        conn.execute(
+            """
+            UPDATE items
+            SET quantity_available = quantity_available + ?,
+                updated_at = ?
+            WHERE item_id = ?
+            """,
+            (
+                loan["quantity"],
+                returned_at,
+                loan["item_id"],
+            ),
+        )
+
+        # Attempt to reserve the newly available stock
+        # for the oldest waitlist requests.
+        from .waitlist import promote_waitlist
+
+        promoted_entries = promote_waitlist(
+            loan["item_id"],
+            conn=conn,
+        )
+
+        record_audit(
+            actor=admin_id,
+            action="confirm_return",
+            details=(
+                f"Confirmed return of {loan['quantity']} unit(s) "
+                f"of {item['name']} (Loan ID: {loan_id})."
+            ),
+            conn=conn,
+            db_path=db_path,
+        )
+
+        conn.commit()
+
+        return {
+            "status": "returned",
+            "loan_id": loan_id,
+            "item_id": loan["item_id"],
+            "quantity_returned": loan["quantity"],
+            "promoted_entries": promoted_entries,
+            "message": "Return confirmed and item stock restored.",
+        }
+
+    except Exception:
+        conn.rollback()
+        raise
+
+    finally:
+        conn.close()
